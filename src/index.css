@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: "Cinzel", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Custom Transitions & Animation Easing */
+  --animate-pulse-subtle: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 4s ease-in-out infinite;
+
+  @keyframes pulse-subtle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes glow {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.2)); }
+    50% { filter: drop-shadow(0 0 16px rgba(139, 92, 246, 0.6)) drop-shadow(0 0 4px rgba(245, 158, 11, 0.3)); }
+  }
+}
+
+/* Custom CSS Scrollbars and focus styles */
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(139, 92, 246, 0.2);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(139, 92, 246, 0.4);
+  }
+  
+  /* Text glow effects */
+  .text-shadow-gold {
+    text-shadow: 0 0 10px rgba(245, 158, 11, 0.3), 0 0 20px rgba(245, 158, 11, 0.1);
+  }
+  .text-shadow-purple {
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.3), 0 0 20px rgba(139, 92, 246, 0.1);
+  }
+  .glow-border {
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
+  }
+  .glow-border-gold {
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.15);
+  }
+}
+
+/* Theme Wrapper classes to support Dark (default), Light, and Sepia */
+.theme-dark {
+  --bg-primary: #09070f;
+  --bg-secondary: #120e1c;
+  --bg-tertiary: #1b162a;
+  --bg-card: rgba(18, 14, 28, 0.8);
+  --border-color: rgba(139, 92, 246, 0.15);
+  --border-focus: rgba(245, 158, 11, 0.5);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --accent-purple: #8b5cf6;
+  --accent-purple-hover: #7c3aed;
+  --accent-gold: #f59e0b;
+  --accent-gold-hover: #d97706;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+.theme-light {
+  --bg-primary: #f9fafb;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f3f4f6;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --border-color: rgba(109, 40, 217, 0.1);
+  --border-focus: rgba(180, 83, 9, 0.5);
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --accent-purple: #6d28d9;
+  --accent-purple-hover: #5b21b6;
+  --accent-gold: #b45309;
+  --accent-gold-hover: #92400e;
+  --shadow-color: rgba(0, 0, 0, 0.05);
+}
+
+.theme-sepia {
+  --bg-primary: #f4efe6;
+  --bg-secondary: #eae0ce;
+  --bg-tertiary: #dfd4bf;
+  --bg-card: rgba(234, 224, 206, 0.9);
+  --border-color: rgba(92, 64, 51, 0.15);
+  --border-focus: rgba(146, 64, 14, 0.5);
+  --text-primary: #2f1e0e;
+  --text-secondary: #5f4b3c;
+  --text-muted: #8c7662;
+  --accent-purple: #78350f;
+  --accent-purple-hover: #5f2b0d;
+  --accent-gold: #92400e;
+  --accent-gold-hover: #78350f;
+  --shadow-color: rgba(47, 30, 14, 0.15);
+}
+
+/* Custom CSS Variables Map for clean Tailwind usage */
+:root {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+

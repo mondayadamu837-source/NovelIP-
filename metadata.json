@@ -1,0 +1,6 @@
+{
+  "name": "NovelIP",
+  "description": "A next-generation web fiction platform for authors and readers, featuring advanced planning tools, AI collaboration, and a premium reading experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
